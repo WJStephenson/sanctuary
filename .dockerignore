@@ -1,0 +1,7 @@
+.git
+**/.DS_Store
+web/node_modules
+web/build
+web/.svelte-kit
+backend/data
+/data

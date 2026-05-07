@@ -1,4 +1,6 @@
 /data
 /web/node_modules
+/web/build
+/web/.svelte-kit
 *.exe
 .DS_Store
