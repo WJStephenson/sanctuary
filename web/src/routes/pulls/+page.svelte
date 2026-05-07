@@ -46,11 +46,11 @@
 </svelte:head>
 
 <section class="panel stack">
-	<h2 style="margin: 0; font-size: 1.15rem;">Pull requests</h2>
+	<h2 class="section-title">Pull requests</h2>
 	{#if err}
 		<p class="err">{err}</p>
 	{/if}
-	<label class="stack" style="gap: 0.2rem;">
+	<label class="field-label">
 		<span class="muted">Repository</span>
 		<select bind:value={repoId} onchange={() => load()}>
 			<option value={0}>All</option>
@@ -61,7 +61,7 @@
 	</label>
 	<div class="stack" style="gap: 0.5rem; margin-top: 0.5rem;">
 		<input type="text" bind:value={title} placeholder="Title" />
-		<textarea bind:value={body} placeholder="Description" rows={3} style="width: 100%; font: inherit;"></textarea>
+		<textarea bind:value={body} placeholder="Description" rows={3}></textarea>
 		<div class="row">
 			<input type="text" bind:value={sourceBranch} placeholder="Source branch" />
 			<input type="text" bind:value={targetBranch} placeholder="Target branch" />
@@ -69,9 +69,9 @@
 		<button type="button" onclick={submit} disabled={!repoId}>Open pull request</button>
 	</div>
 	{#if pulls.length > 0}
-		<ul style="margin: 0.5rem 0 0; padding-left: 1.25rem;">
+		<ul class="content-list" style="margin-top: 0.5rem;">
 			{#each pulls as p}
-				<li style="margin: 0.35rem 0;">
+				<li>
 					<strong>{p.title}</strong>
 					<span class="muted">
 						· #{p.repoId} · {p.status} · {p.sourceBranch} → {p.targetBranch}</span>

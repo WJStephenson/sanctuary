@@ -43,15 +43,15 @@
 </svelte:head>
 
 <section class="panel stack">
-	<h2 style="margin: 0; font-size: 1.15rem;">Issues</h2>
+	<h2 class="section-title">Issues</h2>
 	{#if err}
 		<p class="err">{err}</p>
 	{/if}
 	<div class="row">
-		<label class="stack" style="gap: 0.2rem;">
+		<label class="field-label">
 			<span class="muted">Repository</span>
-		<select bind:value={repoId} onchange={() => load()}>
-			<option value={0}>All</option>
+			<select bind:value={repoId} onchange={() => load()}>
+				<option value={0}>All</option>
 				{#each repos as r}
 					<option value={r.id}>{r.name}</option>
 				{/each}
@@ -60,13 +60,13 @@
 	</div>
 	<div class="stack" style="gap: 0.5rem; margin-top: 0.5rem;">
 		<input type="text" bind:value={title} placeholder="Title" />
-		<textarea bind:value={body} placeholder="Description" rows={4} style="width: 100%; font: inherit;"></textarea>
+		<textarea bind:value={body} placeholder="Description" rows={4}></textarea>
 		<button type="button" onclick={submit} disabled={!repoId}>Create issue</button>
 	</div>
 	{#if issues.length > 0}
-		<ul style="margin: 0.5rem 0 0; padding-left: 1.25rem;">
+		<ul class="content-list" style="margin-top: 0.5rem;">
 			{#each issues as i}
-				<li style="margin: 0.35rem 0;">
+				<li>
 					<strong>{i.title}</strong>
 					<span class="muted"> · repo #{i.repoId} · {i.status}</span>
 					{#if i.body}

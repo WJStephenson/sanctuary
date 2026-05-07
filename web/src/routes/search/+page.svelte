@@ -23,23 +23,23 @@
 </svelte:head>
 
 <section class="panel stack">
-	<h2 style="margin: 0; font-size: 1.15rem;">Deep search</h2>
+	<h2 class="section-title">Deep search</h2>
 	<p class="muted" style="margin: 0;">
 		Uses <strong>ripgrep</strong> (<span class="mono">rg</span>) on the server. Install it on the host for this to work.
 	</p>
 	<div class="row">
-		<input type="text" bind:value={q} placeholder="Search pattern" style="min-width: 14rem;" />
-		<input type="text" bind:value={root} placeholder="Root path (optional)" style="min-width: 14rem;" />
+		<input type="text" bind:value={q} placeholder="Search pattern" />
+		<input type="text" bind:value={root} placeholder="Root path (optional)" />
 		<button type="button" onclick={run}>Search</button>
 	</div>
 	{#if err}
 		<p class="err">{err}</p>
 	{/if}
-	<ul style="margin: 0; padding-left: 1.1rem;">
+	<ul class="content-list">
 		{#each matches as m}
-			<li style="margin: 0.35rem 0;">
+			<li>
 				<span class="mono">{m.path}:{m.line}</span>
-				<pre style="margin: 0.15rem 0 0; white-space: pre-wrap; font-size: 0.88rem;">{m.text}</pre>
+				<pre class="search-snippet">{m.text}</pre>
 			</li>
 		{/each}
 	</ul>
