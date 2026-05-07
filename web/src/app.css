@@ -1,0 +1,108 @@
+:root {
+	font-family: Georgia, 'Times New Roman', Times, serif;
+	color: #101418;
+	background: #f6f4ef;
+	line-height: 1.45;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+}
+
+a {
+	color: #1a4d6e;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+input[type='text'] {
+	font: inherit;
+	padding: 0.35rem 0.5rem;
+	border: 1px solid #c4bfb5;
+	border-radius: 4px;
+	min-width: 18rem;
+	background: #fff;
+}
+
+button {
+	font: inherit;
+	padding: 0.35rem 0.75rem;
+	border-radius: 4px;
+	border: 1px solid #2d5a72;
+	background: #2d5a72;
+	color: #fff;
+	cursor: pointer;
+}
+
+button.secondary {
+	background: #fff;
+	color: #2d5a72;
+}
+
+button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.stack {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}
+
+.panel {
+	background: #fff;
+	border: 1px solid #dcd7cb;
+	border-radius: 6px;
+	padding: 1rem 1.25rem;
+	max-width: 56rem;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95rem;
+}
+
+th,
+td {
+	text-align: left;
+	padding: 0.4rem 0.6rem;
+	border-bottom: 1px solid #e8e4dc;
+	vertical-align: top;
+}
+
+th {
+	font-weight: 600;
+	color: #3a3630;
+}
+
+.mono {
+	font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
+	font-size: 0.85em;
+}
+
+.err {
+	color: #8b2942;
+}
+
+.muted {
+	color: #5c5852;
+	font-size: 0.9rem;
+}
