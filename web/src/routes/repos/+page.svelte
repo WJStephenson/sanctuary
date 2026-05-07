@@ -31,7 +31,7 @@
 </svelte:head>
 
 <section class="panel stack">
-	<h2 style="margin: 0; font-size: 1.15rem;">Indexed repositories</h2>
+	<h2 class="section-title">Indexed repositories</h2>
 	<p class="muted" style="margin: 0;">
 		The indexer refreshes discovered Git folders automatically. Use Re-index now after changing paths outside Sanctuary.
 	</p>
@@ -56,11 +56,11 @@
 					<tr>
 						<td>{r.name}{r.isManaged ? ' · managed' : ''}</td>
 						<td class="mono">{r.path}</td>
-						<td>
+						<td class="repo-links">
 							<a href={`/repo?path=${encodeURIComponent(r.path)}`}>History</a>
-							·
+							<span class="inline-sep">·</span>
 							<a href={`/browse?path=${encodeURIComponent(r.path)}`}>Browse</a>
-							·
+							<span class="inline-sep">·</span>
 							<a href={`/graph?path=${encodeURIComponent(r.path)}`}>Graph</a>
 						</td>
 					</tr>

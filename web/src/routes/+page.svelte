@@ -87,12 +87,12 @@
 
 <section class="stack">
 	<div class="panel stack">
-		<h2 style="margin: 0; font-size: 1.15rem;">Adopted repositories</h2>
+		<h2 class="section-title">Adopted repositories</h2>
 		<p class="muted" style="margin: 0;">
 			Enter an absolute path on this machine to scan for Git worktrees and bare repositories. The path is stored in Sanctuary data so you can scan again without retyping it.
 		</p>
 		<div class="row">
-			<label class="stack" style="flex: 1; min-width: 12rem; gap: 0.2rem;">
+			<label class="field-label">
 				<span class="muted">Adopt folder</span>
 				<input type="text" bind:value={adoptRoot} placeholder="/home/you/projects" autocomplete="off" />
 			</label>
@@ -107,7 +107,7 @@
 	</div>
 
 	<div class="panel stack">
-		<h2 style="margin: 0; font-size: 1.15rem;">Managed bare repository</h2>
+		<h2 class="section-title">Managed bare repository</h2>
 		<p class="muted" style="margin: 0;">
 			Create a new bare repository under the backend data directory (see server <span class="mono">-data</span> flag).
 		</p>
@@ -121,12 +121,12 @@
 		<p class="err" role="alert">{errorText}</p>
 	{/if}
 	{#if message}
-		<p class="muted">{message}</p>
+		<p class="message-ok">{message}</p>
 	{/if}
 
 	{#if repos.length > 0}
 		<div class="panel stack">
-			<h2 style="margin: 0; font-size: 1.15rem;">Discovered projects</h2>
+			<h2 class="section-title">Discovered projects</h2>
 			<table>
 				<thead>
 					<tr>

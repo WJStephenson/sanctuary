@@ -30,7 +30,7 @@
 </svelte:head>
 
 <section class="panel stack">
-	<h2 style="margin: 0; font-size: 1.15rem;">Commit graph</h2>
+	<h2 class="section-title">Commit graph</h2>
 	<p class="muted" style="margin: 0;">
 		Each row lists a commit and its parent hashes. A richer visual graph can be layered on this data later.
 	</p>
@@ -39,8 +39,8 @@
 	{:else if err}
 		<p class="err">{err}</p>
 	{:else}
-		<p class="mono muted" style="margin: 0; word-break: break-all;">{path}</p>
-		<div style="overflow-x: auto;">
+		<p class="mono muted code-path">{path}</p>
+		<div class="table-wrap">
 			<table>
 				<thead>
 					<tr>
@@ -58,7 +58,7 @@
 									{i > 0 ? ', ' : ''}{p.slice(0, 7)}
 								{/each}
 							</td>
-							<td style="white-space: pre-wrap;">{c.message}</td>
+							<td class="cell-pre">{c.message}</td>
 						</tr>
 					{/each}
 				</tbody>

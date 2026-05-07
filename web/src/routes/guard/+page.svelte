@@ -74,7 +74,7 @@
 </svelte:head>
 
 <section class="panel stack">
-	<h2 style="margin: 0; font-size: 1.15rem;">Guard · cloud mirror</h2>
+	<h2 class="section-title">Guard · cloud mirror</h2>
 	<p class="muted" style="margin: 0;">
 		Configure an S3-compatible endpoint. Secrets at rest require <span class="mono">SANCTUARY_SECRET</span> or
 		<span class="mono">SANCTUARY_MASTER_KEY</span> on the server. Backup encrypts a tarball of your data directory before upload.
@@ -83,10 +83,10 @@
 		<p class="err">{err}</p>
 	{/if}
 	{#if msg}
-		<p class="muted">{msg}</p>
+		<p class="message-ok">{msg}</p>
 	{/if}
 
-	<h3 style="margin: 0; font-size: 1rem;">New provider</h3>
+	<h3 class="subsection-title">New provider</h3>
 	<div class="stack" style="gap: 0.4rem;">
 		<input type="text" bind:value={name} placeholder="Label" />
 		<input type="text" bind:value={endpoint} placeholder="Endpoint (host:port)" />
@@ -98,14 +98,14 @@
 		<button type="button" onclick={addProvider}>Save provider</button>
 	</div>
 
-	<h3 style="margin: 0.75rem 0 0; font-size: 1rem;">Providers</h3>
-	<ul style="margin: 0; padding-left: 1.25rem;">
+	<h3 class="subsection-title">Providers</h3>
+	<ul class="content-list">
 		{#each providers as p}
 			<li class="mono">{p.name} · {p.endpoint} / {p.bucket}</li>
 		{/each}
 	</ul>
 
-	<h3 style="margin: 0.75rem 0 0; font-size: 1rem;">Backup</h3>
+	<h3 class="subsection-title">Backup</h3>
 	<div class="row">
 		<select bind:value={backupProviderId}>
 			<option value={0}>Choose provider…</option>
@@ -117,14 +117,14 @@
 		<button type="button" onclick={runBackup} disabled={!backupProviderId || !passphrase}>Queue backup</button>
 	</div>
 
-	<h3 style="margin: 0.75rem 0 0; font-size: 1rem;">Recent jobs</h3>
+	<h3 class="subsection-title">Recent jobs</h3>
 	<button type="button" class="secondary" onclick={() => refresh()}>Refresh jobs</button>
-	<ul style="margin: 0; padding-left: 1.25rem;">
+	<ul class="content-list">
 		{#each jobs as j}
 			<li class="mono">
 				#{j.id} · {j.status}
 				{#if j.objectKey}· {j.objectKey}{/if}
-				{#if j.errorMessage}<span class="err"> · {j.errorMessage}</span>{/if}
+				{#if j.errorMessage}<span class="err-inline"> · {j.errorMessage}</span>{/if}
 			</li>
 		{/each}
 	</ul>

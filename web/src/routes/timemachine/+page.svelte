@@ -22,7 +22,7 @@
 </svelte:head>
 
 <section class="panel stack">
-	<h2 style="margin: 0; font-size: 1.15rem;">Time machine</h2>
+	<h2 class="section-title">Time machine</h2>
 	<p class="muted" style="margin: 0;">Commits that landed on a given UTC calendar day across indexed repositories.</p>
 	<div class="row">
 		<input type="date" bind:value={date} />
@@ -32,6 +32,6 @@
 		<p class="err">{err}</p>
 	{/if}
 	{#if snap}
-		<pre style="overflow: auto; font-size: 0.85rem;">{JSON.stringify(snap, null, 2)}</pre>
+		<pre class="json-preview">{JSON.stringify(snap, null, 2)}</pre>
 	{/if}
 </section>

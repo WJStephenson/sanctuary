@@ -38,12 +38,12 @@
 </svelte:head>
 
 <section class="stack">
-	<p><a href="/">← Back</a></p>
+	<p style="margin: 0;"><a href="/" class="link-back">← Back</a></p>
 
 	{#if repoPath}
 		<div class="panel stack">
-			<h2 style="margin: 0; font-size: 1.15rem;">Commit history</h2>
-			<p class="mono muted" style="margin: 0; word-break: break-all;">{repoPath}</p>
+			<h2 class="section-title">Commit history</h2>
+			<p class="mono muted code-path">{repoPath}</p>
 		</div>
 	{/if}
 
@@ -60,27 +60,29 @@
 	{/if}
 
 	{#if commits.length > 0}
-		<div class="panel" style="overflow-x: auto;">
-			<table>
-				<thead>
-					<tr>
-						<th>Commit</th>
-						<th>When</th>
-						<th>Author</th>
-						<th>Message</th>
-					</tr>
-				</thead>
-				<tbody>
-					{#each commits as c}
+		<div class="panel">
+			<div class="table-wrap">
+				<table>
+					<thead>
 						<tr>
-							<td class="mono">{c.hash.slice(0, 7)}</td>
-							<td>{new Date(c.when).toLocaleString()}</td>
-							<td>{c.author}</td>
-							<td style="white-space: pre-wrap;">{c.message}</td>
+							<th>Commit</th>
+							<th>When</th>
+							<th>Author</th>
+							<th>Message</th>
 						</tr>
-					{/each}
-				</tbody>
-			</table>
+					</thead>
+					<tbody>
+						{#each commits as c}
+							<tr>
+								<td class="mono">{c.hash.slice(0, 7)}</td>
+								<td>{new Date(c.when).toLocaleString()}</td>
+								<td>{c.author}</td>
+								<td class="cell-pre">{c.message}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
 		</div>
 	{/if}
 </section>

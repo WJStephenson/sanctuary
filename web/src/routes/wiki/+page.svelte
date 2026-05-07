@@ -44,20 +44,20 @@
 </svelte:head>
 
 <section class="panel stack">
-	<h2 style="margin: 0; font-size: 1.15rem;">Wiki</h2>
+	<h2 class="section-title">Wiki</h2>
 	<p class="muted" style="margin: 0;">Markdown pages stored under <span class="mono">data/wiki</span> on the server.</p>
 	{#if err}
 		<p class="err">{err}</p>
 	{/if}
 	<div class="row">
-		<label class="stack" style="gap: 0.2rem;">
+		<label class="field-label">
 			<span class="muted">Slug</span>
 			<input type="text" bind:value={slug} onchange={() => loadPage()} />
 		</label>
 		<button type="button" class="secondary" onclick={() => loadPage()}>Load</button>
 		<button type="button" onclick={() => save()}>Save</button>
 	</div>
-	<textarea bind:value={markdown} rows={16} style="width: 100%; font: inherit;"></textarea>
+	<textarea bind:value={markdown} rows={16}></textarea>
 	{#if pages.length > 0}
 		<p class="muted" style="margin: 0;">Pages: {pages.join(', ')}</p>
 	{/if}

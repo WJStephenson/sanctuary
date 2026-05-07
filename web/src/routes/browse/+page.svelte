@@ -46,11 +46,11 @@
 </svelte:head>
 
 <section class="panel stack">
-	<h2 style="margin: 0; font-size: 1.15rem;">File browser</h2>
+	<h2 class="section-title">File browser</h2>
 	{#if !path}
 		<p class="muted">Add <span class="mono">?path=/absolute/repo</span> or open Browse from Repositories.</p>
 	{:else}
-		<p class="mono muted" style="margin: 0; word-break: break-all;">{path} @ {ref}{sub ? '/' + sub : ''}</p>
+		<p class="mono muted code-path">{path} @ {ref}{sub ? '/' + sub : ''}</p>
 		<div class="row">
 			{#if sub}
 				<button type="button" class="secondary" onclick={up}>Up</button>
@@ -59,9 +59,9 @@
 		{#if err}
 			<p class="err">{err}</p>
 		{/if}
-		<ul style="margin: 0; padding-left: 1.25rem;">
+		<ul class="tree-list">
 			{#each entries as e}
-				<li style="margin: 0.25rem 0;">
+				<li>
 					{#if e.type === 'tree'}
 						<button type="button" class="secondary" onclick={() => enter(e.path)}>{e.name}/</button>
 					{:else}
